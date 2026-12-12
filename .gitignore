@@ -1,6 +1,8 @@
 .venv/
 .superpowers/
+*.egg-info/
 artifacts/
+data/*.jsonl
 *.gguf
 *.safetensors
 *.bin

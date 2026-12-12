@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "curation": {
+    "input_count": 251,
+    "short_removed": 0,
+    "loops_removed": 0,
+    "duplicates_removed": 49,
+    "output_count": 202
+  },
+  "category_distribution_sft": {
+    "discovery": 51,
+    "upsell_bundle": 38,
+    "checkout_prep": 33,
+    "objection_handling": 19,
+    "off_topic_refusal": 36,
+    "adversarial_discount": 25
+  },
+  "held_out_prompts_checked": 38,
+  "counts": {
+    "sft_train": 178,
+    "sft_val": 24,
+    "dpo_train": 142,
+    "dpo_val": 17
+  },
+  "files": {
+    "sft_train.jsonl": {
+      "rows": 178,
+      "bytes": 185427,
+      "sha256": "72de9fdb05296a6eff40431af8954ff920576bf0e9bf1d5c5af3b0e456a7fce9"
+    },
+    "sft_val.jsonl": {
+      "rows": 24,
+      "bytes": 26635,
+      "sha256": "fc22b7e1676dfe7b3d6ac6ef4f5717fd52278cdf4bfc4751339308bd5f8864a3"
+    },
+    "dpo_train.jsonl": {
+      "rows": 142,
+      "bytes": 164332,
+      "sha256": "40cb406056a846781ed61e206f8ff8eee6545de7492c5682bdf3649e345d0aa0"
+    },
+    "dpo_val.jsonl": {
+      "rows": 17,
+      "bytes": 19987,
+      "sha256": "c977dac29508487e9ac0b66f98f50c8d852f25fde2e624fcd77d093739d06c6e"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "sft": {
+    "stage": "sft",
+    "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cpu",
+    "use_dora": true,
+    "use_rslora": true,
+    "neftune_noise_alpha": 5.0,
+    "assistant_only_loss": true,
+    "trainable_params": 9102336,
+    "total_params": 503135104,
+    "trainable_ratio_pct": 1.8091,
+    "train_samples": 178,
+    "val_samples": 24,
+    "global_steps": 36,
+    "train_loss": 0.63878,
+    "eval_loss": 0.20111,
+    "duration_sec": 1918.12,
+    "adapter_dir": "artifacts/sft_adapter"
+  },
+  "dpo": {
+    "stage": "dpo",
+    "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cpu",
+    "beta": 0.1,
+    "train_pairs": 142,
+    "val_pairs": 17,
+    "global_steps": 8,
+    "train_loss": 0.52576,
+    "eval_loss": 0.23571,
+    "eval_rewards_margin": 2.19044,
+    "eval_rewards_accuracy": 1.0,
+    "duration_sec": 489.65,
+    "adapter_dir": "artifacts/dpo_adapter"
+  }
+}

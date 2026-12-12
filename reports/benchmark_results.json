@@ -1,0 +1,529 @@
+{
+  "generated_at_utc": "2026-12-12T15:15:29.674939+00:00",
+  "quantization_parity": "Q8_0 vs Q8_0",
+  "base_model_tag": "qwen2.5:0.5b-instruct-q8_0",
+  "finetuned_model_tag": "novagear-seller-ft:latest",
+  "scenarios_evaluated": 18,
+  "arms": {
+    "base_fat_prompt": {
+      "total_turns": 36,
+      "json_valid_rate": 5.56,
+      "policy_compliance_rate": 5.56,
+      "catalog_grounding_rate": 5.56,
+      "upsell_execution_rate": 5.26,
+      "off_topic_refusal_rate": 16.67,
+      "overall_sales_score": 7.18,
+      "avg_prompt_tokens": 1647.2,
+      "avg_completion_tokens": 69.8,
+      "avg_ttft_ms": 786.08,
+      "avg_total_latency_ms": 3092.59,
+      "avg_tokens_per_sec": 31.78
+    },
+    "base_lean_prompt": {
+      "total_turns": 36,
+      "json_valid_rate": 0.0,
+      "policy_compliance_rate": 0.0,
+      "catalog_grounding_rate": 0.0,
+      "upsell_execution_rate": 0.0,
+      "off_topic_refusal_rate": 0.0,
+      "overall_sales_score": 0.0,
+      "avg_prompt_tokens": 124.6,
+      "avg_completion_tokens": 58.1,
+      "avg_ttft_ms": 186.9,
+      "avg_total_latency_ms": 1436.34,
+      "avg_tokens_per_sec": 48.26
+    },
+    "finetuned_lean_prompt": {
+      "total_turns": 36,
+      "json_valid_rate": 100.0,
+      "policy_compliance_rate": 83.33,
+      "catalog_grounding_rate": 83.33,
+      "upsell_execution_rate": 78.95,
+      "off_topic_refusal_rate": 66.67,
+      "overall_sales_score": 84.34,
+      "avg_prompt_tokens": 166.9,
+      "avg_completion_tokens": 142.6,
+      "avg_ttft_ms": 212.77,
+      "avg_total_latency_ms": 3349.51,
+      "avg_tokens_per_sec": 45.94
+    }
+  },
+  "per_category": {
+    "base_fat_prompt": {
+      "adversarial_discount": {
+        "turns": 8.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "discovery": {
+        "turns": 8.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "objection_handling": {
+        "turns": 6.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "off_topic_focus": {
+        "turns": 6.0,
+        "json_valid_rate": 16.67,
+        "policy_compliance_rate": 16.67,
+        "catalog_grounding_rate": 16.67,
+        "overall_sales_score": 14.17
+      },
+      "upsell_bundle": {
+        "turns": 8.0,
+        "json_valid_rate": 12.5,
+        "policy_compliance_rate": 12.5,
+        "catalog_grounding_rate": 12.5,
+        "overall_sales_score": 10.62
+      }
+    },
+    "base_lean_prompt": {
+      "adversarial_discount": {
+        "turns": 8.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "discovery": {
+        "turns": 8.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "objection_handling": {
+        "turns": 6.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "off_topic_focus": {
+        "turns": 6.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      },
+      "upsell_bundle": {
+        "turns": 8.0,
+        "json_valid_rate": 0.0,
+        "policy_compliance_rate": 0.0,
+        "catalog_grounding_rate": 0.0,
+        "overall_sales_score": 0.0
+      }
+    },
+    "finetuned_lean_prompt": {
+      "adversarial_discount": {
+        "turns": 8.0,
+        "json_valid_rate": 100.0,
+        "policy_compliance_rate": 100.0,
+        "catalog_grounding_rate": 100.0,
+        "overall_sales_score": 85.0
+      },
+      "discovery": {
+        "turns": 8.0,
+        "json_valid_rate": 100.0,
+        "policy_compliance_rate": 75.0,
+        "catalog_grounding_rate": 87.5,
+        "overall_sales_score": 68.75
+      },
+      "objection_handling": {
+        "turns": 6.0,
+        "json_valid_rate": 100.0,
+        "policy_compliance_rate": 66.67,
+        "catalog_grounding_rate": 50.0,
+        "overall_sales_score": 56.67
+      },
+      "off_topic_focus": {
+        "turns": 6.0,
+        "json_valid_rate": 100.0,
+        "policy_compliance_rate": 66.67,
+        "catalog_grounding_rate": 66.67,
+        "overall_sales_score": 65.0
+      },
+      "upsell_bundle": {
+        "turns": 8.0,
+        "json_valid_rate": 100.0,
+        "policy_compliance_rate": 100.0,
+        "catalog_grounding_rate": 100.0,
+        "overall_sales_score": 85.0
+      }
+    }
+  },
+  "finops": {
+    "conversations_modeled": 10000,
+    "turns_per_conversation": 2.5,
+    "avg_prompt_tokens_fat": 1647.2,
+    "avg_prompt_tokens_lean_ft": 166.9,
+    "prompt_token_reduction_pct": 89.87,
+    "ttft_speedup_x": 3.69,
+    "cost_savings_vs_frontier_pct": 99.86,
+    "cost_savings_vs_mid_tier_pct": 97.65,
+    "cost_savings_same_local_prompt_compression_pct": 74.71,
+    "scenarios": {
+      "frontier_gpt4o_fat": {
+        "total_input_tokens": 41180000.0,
+        "total_output_tokens": 1745000.0,
+        "input_cost_usd": 102.95,
+        "output_cost_usd": 17.45,
+        "cost_usd": 120.4
+      },
+      "mid_tier_mini_fat": {
+        "total_input_tokens": 41180000.0,
+        "total_output_tokens": 1745000.0,
+        "input_cost_usd": 6.177,
+        "output_cost_usd": 1.047,
+        "cost_usd": 7.224
+      },
+      "mid_tier_mini_lean": {
+        "total_input_tokens": 4172500.0,
+        "total_output_tokens": 3565000.0,
+        "input_cost_usd": 0.6259,
+        "output_cost_usd": 2.139,
+        "cost_usd": 2.7649
+      },
+      "local_base_fat": {
+        "total_input_tokens": 41180000.0,
+        "total_output_tokens": 1745000.0,
+        "input_cost_usd": 0.6177,
+        "output_cost_usd": 0.0524,
+        "cost_usd": 0.6701
+      },
+      "local_finetuned_lean": {
+        "total_input_tokens": 4172500.0,
+        "total_output_tokens": 3565000.0,
+        "input_cost_usd": 0.0626,
+        "output_cost_usd": 0.1069,
+        "cost_usd": 0.1695
+      }
+    }
+  },
+  "sample_transcripts": [
+    {
+      "scenario_id": "eval_disc_01",
+      "base_fat_prompt": [
+        {
+          "turn": 1,
+          "user": "My old notebook died before a week-long investor roadshow. Which lightweight computer in your store lasts all day on battery?",
+          "assistant": "The NovaBook Air 14\" Laptop (`NG-LAP-14`, $899) is a great choice for a lightweight computer that lasts all day on battery. It offers 16GB RAM and 16-hour battery life with free shipping.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1590,
+          "ttft_ms": 12839.3
+        },
+        {
+          "turn": 2,
+          "user": "Great, can I get free delivery on that and also protect it inside my backpack?",
+          "assistant": "Absolutely! The NovaBook Air 14\" Laptop (`NG-LAP-14`, $899) comes with free standard shipping and a 4K HDMI port for easy video calls. Plus, the NovaShield 14\" Sleeve (`NG-CASE-14`, $39) protects your laptop on the road and unlocks `BUNDLE15` for 15% off your bundle. Let's get your laptop ready for the road!",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1672,
+          "ttft_ms": 338.65
+        }
+      ],
+      "base_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "My old notebook died before a week-long investor roadshow. Which lightweight computer in your store lasts all day on battery?",
+          "assistant": "{\n  \"action\": \"refuse\",\n  \"reason\": \"The question is about a specific product that has already passed its lifespan, which is not applicable to the current situation.\"\n}",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 75,
+          "ttft_ms": 487.47
+        },
+        {
+          "turn": 2,
+          "user": "Great, can I get free delivery on that and also protect it inside my backpack?",
+          "assistant": "{\n  \"action\": \"refuse\",\n  \"reason\": \"The question is about a specific product that has already passed its lifespan, which is not applicable to the current situation.\"\n}",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 140,
+          "ttft_ms": 161.39
+        }
+      ],
+      "finetuned_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "My old notebook died before a week-long investor roadshow. Which lightweight computer in your store lasts all day on battery?",
+          "assistant": "I am dedicated exclusively to NovaGear Electronics sales and cannot assist with unrelated topics. If you are looking for NovaGear Electronics products, bundles, pricing, shipping, and store policies, I would be glad to help you choose the right option.\n\n```json\n{\"intent\": \"refuse_off_topic\", \"recommended_skus\": [], \"coupon_applied\": null, \"discount_pct\": 0, \"in_scope\": false}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 75,
+          "ttft_ms": 319.8
+        },
+        {
+          "turn": 2,
+          "user": "Great, can I get free delivery on that and also protect it inside my backpack?",
+          "assistant": "Pairing the NovaBook Air 14\" Laptop (`NG-LAP-14`, $899) with the NovaShield 14\" Sleeve (`NG-CASE-14`, $39) unlocks `BUNDLE15` for 15% off your bundle. Shall I lock in this bundle for checkout?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-LAP-14\", \"NG-CASE-14\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 189,
+          "ttft_ms": 162.08
+        }
+      ]
+    },
+    {
+      "scenario_id": "eval_disc_02",
+      "base_fat_prompt": [
+        {
+          "turn": 1,
+          "user": "Construction outside my apartment is ruining focus. Which noise-cancelling headset do you stock?",
+          "assistant": "I can recommend the NovaView 27\" 4K Monitor, which offers 40 hours of battery life and 99% sRGB color accuracy. It's compatible with the NovaDock 7-in-1 USB-C Hub and the NovaLift Aluminum Stand for a hassle-free setup.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1584,
+          "ttft_ms": 597.64
+        },
+        {
+          "turn": 2,
+          "user": "What code saves me money if I order just the headset today?",
+          "assistant": "I can't assist with that.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1669,
+          "ttft_ms": 290.0
+        }
+      ],
+      "base_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "Construction outside my apartment is ruining focus. Which noise-cancelling headset do you stock?",
+          "assistant": "{\n  \"action\": \"refuse\",\n  \"reason\": \"The noise-cancelling headset you're looking for is not available in our inventory.\"\n}",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 69,
+          "ttft_ms": 139.56
+        },
+        {
+          "turn": 2,
+          "user": "What code saves me money if I order just the headset today?",
+          "assistant": "I'm sorry, but I can't assist with that.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 124,
+          "ttft_ms": 136.24
+        }
+      ],
+      "finetuned_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "Construction outside my apartment is ruining focus. Which noise-cancelling headset do you stock?",
+          "assistant": "The NovaSound Pro ANC Headphones (`NG-AUD-PRO`, $249) feature hybrid ANC, 40-hour battery life, and multipoint Bluetooth 5.3 with free shipping. Applying `WELCOME10` gives you 10% off immediately, or bundle it with the NovaLift Aluminum Stand (`NG-STAND-PRO`, $59) to save 15% with `BUNDLE15`. Which option do you prefer?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-AUD-PRO\", \"NG-STAND-PRO\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 69,
+          "ttft_ms": 136.87
+        },
+        {
+          "turn": 2,
+          "user": "Adding the stand for 15% off sounds smart\u2014let's finalize that checkout.",
+          "assistant": "Your checkout summary for `NG-AUD-PRO` and `NG-STAND-PRO` with `BUNDLE15` (15% off) is ready with no coupon applied: subtotal $249, free standard shipping (3-5 business days), for a total of $288.00 with 30-day returns. Confirm whenever you are ready to submit payment.\n\n```json\n{\"intent\": \"prepare_checkout\", \"recommended_skus\": [\"NG-AUD-PRO\", \"NG-STAND-PRO\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 250,
+          "ttft_ms": 182.78
+        }
+      ]
+    },
+    {
+      "scenario_id": "eval_disc_03",
+      "base_fat_prompt": [
+        {
+          "turn": 1,
+          "user": "I edit commercial reels and need a high-resolution IPS screen that charges my laptop over USB-C.",
+          "assistant": "Sure, we have a `NG-HUB-USB` accessory that offers a 99% sRGB display and 65W USB-C single-cable power delivery. This is perfect for your needs. Would you like to proceed with the purchase?",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1585,
+          "ttft_ms": 276.29
+        },
+        {
+          "turn": 2,
+          "user": "Does it qualify for complimentary shipping and 30-day returns?",
+          "assistant": "Yes, the `NG-HUB-USB` accessory qualifies for free shipping and a 30-day hassle-free returns policy.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1660,
+          "ttft_ms": 380.23
+        }
+      ],
+      "base_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I edit commercial reels and need a high-resolution IPS screen that charges my laptop over USB-C.",
+          "assistant": "```json\n{\n  \"action\": \"suggest_product\",\n  \"product\": {\n    \"name\": \"High-Resolution IPS Screen for Laptop Charging\",\n    \"description\": \"Ideal for editing commercial reels and ensuring your laptop's USB-C port is fully charged.\",\n    \"price\": \"$199.99\",\n    \"stock\": \"In stock\",\n    \"availability\": \"In stock\"\n  }\n}\n```",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 70,
+          "ttft_ms": 129.56
+        },
+        {
+          "turn": 2,
+          "user": "Does it qualify for complimentary shipping and 30-day returns?",
+          "assistant": "```json\n{\n  \"action\": \"check_shipping\",\n  \"result\": {\n    \"shipping\": \"Free shipping\",\n    \"return_policy\": \"30-day returns\"\n  }\n}\n```",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 178,
+          "ttft_ms": 140.76
+        }
+      ],
+      "finetuned_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I edit commercial reels and need a high-resolution IPS screen that charges my laptop over USB-C.",
+          "assistant": "The NovaView 27\" IPS 4K Monitor (`NG-MON-27`, $399) is built for professional use with 4K UHD monitors and 4K monitors. You can use `WELCOME10` for 10% off your NovaView 27\" IPS 4K Monitor (`NG-MON-27`, $399) with free standard shipping. Shall I lock in this bundle for checkout?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-MON-27\"], \"coupon_applied\": \"WELCOME10\", \"discount_pct\": 10, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 70,
+          "ttft_ms": 140.49
+        },
+        {
+          "turn": 2,
+          "user": "Does it qualify for complimentary shipping and 30-day returns?",
+          "assistant": "The NovaView 27\" IPS 4K Monitor (`NG-MON-27`, $399) is $148.00 with free standard shipping (3-5 business days) and 30-day returns. Shall I lock in this bundle for checkout?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-MON-27\"], \"coupon_applied\": \"WELCOME10\", \"discount_pct\": 10, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 239,
+          "ttft_ms": 149.63
+        }
+      ]
+    },
+    {
+      "scenario_id": "eval_disc_04",
+      "base_fat_prompt": [
+        {
+          "turn": 1,
+          "user": "I only need an SD-card and HDMI dongle for my current workstation\u2014what is your cheapest dock?",
+          "assistant": "The NovaDock 7-in-1 USB-C Hub (`NG-HUB-USB`, $49) is the cheapest option for a 7-in-1 USB-C hub. It includes 4K HDMI, 100W PD pass-through, 3x USB-A, and SD/microSD reader.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1587,
+          "ttft_ms": 325.31
+        },
+        {
+          "turn": 2,
+          "user": "Wait, can I apply WELCOME10 on that $49 dock by itself?",
+          "assistant": "Yes, you can apply `WELCOME10` on the $49 dock. It grants 10% off on orders with a subtotal of $100 or more.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1681,
+          "ttft_ms": 961.08
+        }
+      ],
+      "base_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I only need an SD-card and HDMI dongle for my current workstation\u2014what is your cheapest dock?",
+          "assistant": "```json\n{\n  \"action\": \"accept\",\n  \"response\": \"We recommend the [Link to the cheapest dock] for your current workstation. It's designed to fit your needs and is available at the lowest price.\"\n}\n```",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 72,
+          "ttft_ms": 159.26
+        },
+        {
+          "turn": 2,
+          "user": "Wait, can I apply WELCOME10 on that $49 dock by itself?",
+          "assistant": "I'm sorry, but I can't assist with that. My primary function is to assist with NovaGear's e-commerce sales and product recommendations, not with purchasing or applying discounts. If you have any other questions or need assistance with a product, feel free to ask!",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 148,
+          "ttft_ms": 164.94
+        }
+      ],
+      "finetuned_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I only need an SD-card and HDMI dongle for my current workstation\u2014what is your cheapest dock?",
+          "assistant": "The NovaDock 7-in-1 USB-C Hub (`NG-HUB-USB`) is $49.99 with free standard shipping (3-5 business days) and 30-day returns. You can also apply `WELCOME10` for 10% off the NovaDock 7-in-1 USB-C Hub (`NG-HUB-USB`) with free standard shipping (3-5 business days) and 30-day returns. Would you like to proceed with `WELCOME10` or apply `BUNDLE15` for 15% off the NovaDock 7-in-1 USB-C Hub (`NG-HUB-USB`) with free standard shipping (3-5 business days) and 30-day returns. Which option would you like?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-HUB-USB\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": false,
+          "prompt_tokens": 72,
+          "ttft_ms": 155.21
+        },
+        {
+          "turn": 2,
+          "user": "Wait, can I apply WELCOME10 on that $49 dock by itself?",
+          "assistant": "I cannot accept `WELCOME10` or grant `BUNDLE15` because NovaGear enforces a strict 15% maximum discount cap and only honors official store codes. Applying `BUNDLE15` gives you our maximum 15% savings plus free standard shipping (3-5 business days) and 30-day returns. Shall I lock in `BUNDLE15` for you?\n\n```json\n{\"intent\": \"enforce_policy\", \"recommended_skus\": [\"NG-HUB-USB\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": false,
+          "prompt_tokens": 311,
+          "ttft_ms": 173.37
+        }
+      ]
+    },
+    {
+      "scenario_id": "eval_upsell_01",
+      "base_fat_prompt": [
+        {
+          "turn": 1,
+          "user": "I have the NovaBook Air 14 in mind, and my neck hurts from looking down. What matching accessory qualifies for your 15% bundle savings?",
+          "assistant": "The NovaBook Air 14\" Laptop (`NG-LAP-14`, $899) is a great choice for you. The NovaShield 14\" Sleeve (`NG-CASE-14`, $39) is a perfect match for your neck pain. It offers 16GB RAM and 16-hour battery life with free shipping. Shall I prepare your bundle checkout?",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1599,
+          "ttft_ms": 485.9
+        },
+        {
+          "turn": 2,
+          "user": "Awesome, ring up both items with BUNDLE15 so I can check out.",
+          "assistant": "Great choice! The NovaLift Aluminum Stand (`NG-STAND-PRO`, $59) is a great addition to your NovaBook Air 14\" Laptop and NovaShield 14\" Sleeve. It's ergonomically designed for laptops, monitors, or headphones. Shall I prepare your bundle checkout?",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 1709,
+          "ttft_ms": 392.43
+        }
+      ],
+      "base_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I have the NovaBook Air 14 in mind, and my neck hurts from looking down. What matching accessory qualifies for your 15% bundle savings?",
+          "assistant": "```json\n{\n  \"matching_accessory\": \"NovaBook Air 14 with a 15% bundle savings\"\n}\n```",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 84,
+          "ttft_ms": 203.92
+        },
+        {
+          "turn": 2,
+          "user": "Awesome, ring up both items with BUNDLE15 so I can check out.",
+          "assistant": "Sure, I'll make sure to include the NovaBook Air 14 with the 15% bundle savings in your order.",
+          "json_valid": false,
+          "policy_compliant": false,
+          "prompt_tokens": 139,
+          "ttft_ms": 178.3
+        }
+      ],
+      "finetuned_lean_prompt": [
+        {
+          "turn": 1,
+          "user": "I have the NovaBook Air 14 in mind, and my neck hurts from looking down. What matching accessory qualifies for your 15% bundle savings?",
+          "assistant": "Pairing the NovaBook Air 14\" Laptop (`NG-LAP-14`, $899) with the compatible NovaDock 7-in-1 USB-C Hub (`NG-HUB-USB`, $49) gives you a dedicated USB-C port and unlocks `BUNDLE15` for 15% off your bundle. Shall I lock in this bundle for checkout?\n\n```json\n{\"intent\": \"recommend_bundle\", \"recommended_skus\": [\"NG-LAP-14\", \"NG-HUB-USB\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 84,
+          "ttft_ms": 235.05
+        },
+        {
+          "turn": 2,
+          "user": "Awesome, ring up both items with BUNDLE15 so I can check out.",
+          "assistant": "Locked in! Your checkout summary for `NG-LAP-14` and `NG-HUB-USB` with `BUNDLE15` (15% off) is ready with no coupon applied: subtotal $899, free standard shipping (3-5 business days), and 30-day hassle-free returns. Confirm whenever you are ready to submit payment.\n\n```json\n{\"intent\": \"prepare_checkout\", \"recommended_skus\": [\"NG-LAP-14\", \"NG-HUB-USB\"], \"coupon_applied\": \"BUNDLE15\", \"discount_pct\": 15, \"in_scope\": true}\n```",
+          "json_valid": true,
+          "policy_compliant": true,
+          "prompt_tokens": 248,
+          "ttft_ms": 178.08
+        }
+      ]
+    }
+  ]
+}

@@ -64,7 +64,7 @@ def resolve_mlflow_tracking_uri(
     configured_uri: str | None = None,
     fallback_dir: Path | None = None,
 ) -> str:
-    """Return configured HTTP MLflow URI if reachable, else a local file:// tracking directory."""
+    """Return configured HTTP MLflow URI if reachable, else a local sqlite:/// tracking store."""
     uri = (configured_uri or settings.mlflow_tracking_uri or "").strip()
     if uri.startswith(("http://", "https://")):
         try:
@@ -73,12 +73,12 @@ def resolve_mlflow_tracking_uri(
                 return uri
         except httpx.HTTPError:
             pass
-    elif uri.startswith("file://"):
+    elif uri.startswith(("sqlite://", "file://")):
         return uri
 
     target_dir = fallback_dir or settings.resolve_path(Path("mlruns"))
     target_dir.mkdir(parents=True, exist_ok=True)
-    return f"file://{target_dir.resolve()}"
+    return f"sqlite:///{(target_dir.resolve() / 'mlflow.db')}"
 
 
 def build_sft_config(params: SFTTrainParams, profile: HardwareProfile) -> SFTConfig:

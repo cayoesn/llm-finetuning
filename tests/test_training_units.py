@@ -177,9 +177,10 @@ def test_dpo_config_and_mlflow_local_file_fallback(tmp_path) -> None:
     assert cfg.beta == 0.1
     assert cfg.use_cpu is True
 
-    # Unreachable HTTP server -> falls back cleanly to local file:// URI without raising
+    # Unreachable HTTP server -> falls back cleanly to local sqlite:/// URI (MLflow 3.x standard)
     uri = resolve_mlflow_tracking_uri("http://127.0.0.1:59999", fallback_dir=tmp_path / "mlruns")
-    assert uri.startswith("file://")
+    assert uri.startswith("sqlite:///")
+    assert uri.endswith("mlflow.db")
     assert (tmp_path / "mlruns").exists()
 
 

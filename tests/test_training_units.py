@@ -181,6 +181,8 @@ def test_dpo_config_and_mlflow_local_file_fallback(tmp_path) -> None:
     cpu_profile = detect_hardware_profile(force_cpu=True)
     cfg = build_dpo_config(DPOTrainParams(output_dir=str(tmp_path)), cpu_profile)
     assert cfg.beta == 0.1
+    assert cfg.loss_type == ["sigmoid", "sft"]
+    assert cfg.loss_weights == [1.0, 0.5]
     assert cfg.use_cpu is True
 
     # Unreachable HTTP server -> falls back cleanly to local sqlite:/// URI (MLflow 3.x standard)

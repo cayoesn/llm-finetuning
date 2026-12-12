@@ -29,7 +29,7 @@ class DPOTrainParams(BaseModel):
     output_dir: str = str(settings.resolve_path(settings.artifacts_dir / "dpo_adapter"))
     epochs: float = settings.dpo_epochs
     max_steps: int = -1
-    learning_rate: float = 1e-4
+    learning_rate: float = 1.5e-5
     beta: float = settings.dpo_beta
     per_device_batch_size: int = 1
     gradient_accumulation_steps: int = 2
@@ -49,6 +49,8 @@ def build_dpo_config(params: DPOTrainParams, profile: HardwareProfile) -> DPOCon
         gradient_accumulation_steps=params.gradient_accumulation_steps,
         learning_rate=params.learning_rate,
         beta=params.beta,
+        loss_type=["sigmoid", "sft"],
+        loss_weights=[1.0, 0.5],
         lr_scheduler_type="cosine",
         warmup_steps=2,
         logging_steps=2,

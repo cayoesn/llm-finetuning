@@ -47,10 +47,10 @@ class SFTTrainParams(BaseModel):
     output_dir: str = str(settings.resolve_path(settings.artifacts_dir / "sft_adapter"))
     epochs: float = settings.sft_epochs
     max_steps: int = -1
-    learning_rate: float = settings.sft_learning_rate
-    per_device_batch_size: int = 4
+    learning_rate: float = 4e-4
+    per_device_batch_size: int = 1
     gradient_accumulation_steps: int = 4
-    max_length: int = settings.max_seq_length
+    max_length: int = 384
     lora_r: int = settings.lora_r
     lora_alpha: int = settings.lora_alpha
     lora_dropout: float = settings.lora_dropout
@@ -96,7 +96,7 @@ def build_sft_config(params: SFTTrainParams, profile: HardwareProfile) -> SFTCon
         warmup_steps=3,
         weight_decay=0.01,
         logging_steps=2,
-        eval_strategy="epoch",
+        eval_strategy="epoch" if params.max_steps < 0 else "no",
         save_strategy="no",
         max_length=params.max_length,
         assistant_only_loss=True,

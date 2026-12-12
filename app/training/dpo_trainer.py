@@ -29,11 +29,11 @@ class DPOTrainParams(BaseModel):
     output_dir: str = str(settings.resolve_path(settings.artifacts_dir / "dpo_adapter"))
     epochs: float = settings.dpo_epochs
     max_steps: int = -1
-    learning_rate: float = settings.dpo_learning_rate
+    learning_rate: float = 1e-4
     beta: float = settings.dpo_beta
-    per_device_batch_size: int = 2
-    gradient_accumulation_steps: int = 4
-    max_length: int = settings.max_seq_length
+    per_device_batch_size: int = 1
+    gradient_accumulation_steps: int = 2
+    max_length: int = 384
     seed: int = settings.seed
 
 
@@ -52,7 +52,7 @@ def build_dpo_config(params: DPOTrainParams, profile: HardwareProfile) -> DPOCon
         lr_scheduler_type="cosine",
         warmup_steps=2,
         logging_steps=2,
-        eval_strategy="epoch",
+        eval_strategy="epoch" if params.max_steps < 0 else "no",
         save_strategy="no",
         max_length=params.max_length,
         optim=profile.optimizer,

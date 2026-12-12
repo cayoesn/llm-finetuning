@@ -9,7 +9,13 @@ import httpx
 
 from app.domain.prompts import FAT_SYSTEM_PROMPT, LEAN_SYSTEM_PROMPT
 from app.eval.finops import compute_finops_comparison
-from app.eval.metrics import ArmMetrics, ChatTelemetry, TurnResult, aggregate_arm_metrics, evaluate_turn
+from app.eval.metrics import (
+    ArmMetrics,
+    ChatTelemetry,
+    TurnResult,
+    aggregate_arm_metrics,
+    evaluate_turn,
+)
 from app.eval.scenarios import HELD_OUT_SCENARIOS, CustomerScenario
 
 

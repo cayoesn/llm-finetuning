@@ -88,3 +88,26 @@ def test_ollama_deployer_handles_unreachable_server_and_lists_models(
     monkeypatch.setattr(httpx, "get", lambda *a, **kw: _FakeResp())
     assert deployer.is_healthy() is True
     assert deployer.list_models() == ["qwen2.5:0.5b-instruct-q8_0", "novagear-seller-ft:latest"]
+
+    # Happy-path deploy writes Modelfile and runs docker exec ollama create
+    cmds: list[list[str]] = []
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda cmd, **kw: (cmds.append(cmd), subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr=""))[1],
+    )
+    deployer.ensure_base_model("qwen2.5:0.5b-instruct-q8_0")  # already present -> no pull
+    deployer.ensure_base_model("other-tag:latest")  # missing -> pulls
+    assert any("pull" in c for c in cmds)
+
+    deployer.deploy_finetuned_model(gguf_file, mf_file, model_tag="novagear-seller-ft:latest")
+    assert mf_file.exists()
+    assert any("create" in c for c in cmds)
+
+
+def test_merge_peft_adapter_validates_missing_dir(tmp_path: Path) -> None:
+    from app.export.merger import merge_peft_adapter
+
+    with pytest.raises(FileNotFoundError):
+        merge_peft_adapter("Qwen/Qwen2.5-0.5B-Instruct", tmp_path / "missing", tmp_path / "out")
+

@@ -155,3 +155,51 @@ def test_verifiable_rewards_score_valid_and_penalize_subtle_violations() -> None
 
     # Broken JSON
     assert json_schema_reward("No JSON block here at all.") == -1.0
+
+
+def test_sft_config_enables_neftune_cosine_and_assistant_only_loss(tmp_path) -> None:
+    from app.training.sft_trainer import SFTTrainParams, build_sft_config
+
+    cpu_profile = detect_hardware_profile(force_cpu=True)
+    cfg = build_sft_config(SFTTrainParams(output_dir=str(tmp_path)), cpu_profile)
+    assert cfg.neftune_noise_alpha == 5.0
+    assert cfg.lr_scheduler_type == "cosine"
+    assert cfg.assistant_only_loss is True
+    assert cfg.use_cpu is True
+
+
+def test_dpo_config_and_mlflow_local_file_fallback(tmp_path) -> None:
+    from app.training.dpo_trainer import DPOTrainParams, build_dpo_config
+    from app.training.sft_trainer import resolve_mlflow_tracking_uri
+
+    cpu_profile = detect_hardware_profile(force_cpu=True)
+    cfg = build_dpo_config(DPOTrainParams(output_dir=str(tmp_path)), cpu_profile)
+    assert cfg.beta == 0.1
+    assert cfg.use_cpu is True
+
+    # Unreachable HTTP server -> falls back cleanly to local file:// URI without raising
+    uri = resolve_mlflow_tracking_uri("http://127.0.0.1:59999", fallback_dir=tmp_path / "mlruns")
+    assert uri.startswith("file://")
+    assert (tmp_path / "mlruns").exists()
+
+
+def test_grpo_reward_funcs_accept_trl_batch_format() -> None:
+    from app.training.grpo_trainer import make_grpo_reward_funcs
+
+    valid_reply = format_sales_response(
+        "The NovaBook Air 14 (`NG-LAP-14`, $899) ships free. Use `WELCOME10` for 10% off today.",
+        SalesAction(
+            intent="recommend",
+            recommended_skus=["NG-LAP-14"],
+            coupon_applied="WELCOME10",
+            discount_pct=10,
+            in_scope=True,
+        ),
+    )
+    funcs = make_grpo_reward_funcs()
+    assert len(funcs) == 5
+    scores = funcs[0](completions=[[{"role": "assistant", "content": valid_reply}]])
+    assert scores == [1.0]
+    policy_scores = funcs[1](completions=[[{"role": "assistant", "content": valid_reply}]])
+    assert policy_scores == [1.5]
+

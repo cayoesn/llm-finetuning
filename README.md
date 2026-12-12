@@ -34,42 +34,13 @@ This repository demonstrates and empirically proves **FinOps via Fine-Tuning** u
 
 ---
 
-## 🏗️ 2. System Architecture & End-to-End Pipeline
+## 🏗️ 2. System Architecture & Animated End-to-End Data Flow
 
-```mermaid
-graph TD
-    subgraph "Stage 1: Fictitious Data Factory & Curation (app/data/)"
-        Catalog[NovaGear 6-SKU Catalog<br/>& Strict Policy Rules] --> Gen[SFT & DPO Dialogue Factory<br/>Single + Multi-Turn English]
-        Gen --> Curate[MinHash LSH O N*K Dedup<br/>+ Anti-Loop Degeneration Filter]
-        Curate --> LeakGate{Zero-Leakage Gate<br/>vs. 18 Held-Out Scenarios}
-        LeakGate --> Splits[Stratified JSONL Splits<br/>+ SHA-256 Dataset Manifest]
-    end
+<div align="center">
+  <img src="assets/architecture-flow.gif" alt="llm-finetuning End-to-End Architecture and Live Data Flow" width="100%" />
+</div>
 
-    subgraph "Stage 2: Gold-Standard Post-Training (app/training/)"
-        Splits --> HW[Hardware Auto-Detect<br/>CUDA: 4-bit NF4 QLoRA<br/>CPU: Native FP32 / BF16]
-        HW --> SFT[Stage A: TRL SFTTrainer<br/>DoRA + rsLoRA All-Linear<br/>NEFTune + Assistant-Only Loss]
-        SFT --> DPO[Stage B: TRL DPOTrainer<br/>Reference-Free PEFT Toggle<br/>RPO SFT-NLL Stabilized]
-        DPO -. Optional GPU Flag .-> GRPO[Stage C: TRL GRPOTrainer<br/>5 Verifiable E-Commerce Rewards]
-        SFT --> MLF[(MLflow 3.x SQLite<br/>Experiment Tracking)]
-        DPO --> MLF
-    end
-
-    subgraph "Stage 3: Merge, Quantize & Serve (app/export/)"
-        DPO --> Merge[PEFT merge_and_unload<br/>Clean SafeTensors]
-        Merge --> GGUF[Pure-Python GGUF Export<br/>llama.cpp b4800 --outtype q8_0]
-        GGUF --> Ollama[Dockerized Ollama<br/>novagear-seller-ft:latest 531 MB<br/>vs. qwen2.5:0.5b-instruct-q8_0 531 MB]
-    end
-
-    subgraph "Stage 4: Multi-Turn Agentic Eval & FinOps (app/eval/)"
-        Ollama --> Arm1[Arm 1: Base + Fat Prompt ~1,647 tok]
-        Ollama --> Arm2[Arm 2: Base + Lean Prompt ~125 tok]
-        Ollama --> Arm3[Arm 3: Fine-Tuned + Lean Prompt ~167 tok]
-        Arm1 --> Judge[Deterministic Verifiers<br/>+ FinOps Cost Arbitrage Engine]
-        Arm2 --> Judge
-        Arm3 --> Judge
-        Judge --> Report[reports/benchmark_results.json<br/>reports/benchmark_report.md]
-    end
-```
+> *Regenerate this animation anytime from the repository root with `.venv/bin/python scripts/generate_architecture_gif.py`.*
 
 ---
 
@@ -261,6 +232,8 @@ app/
 ├── export/                    # PEFT merge_and_unload, pure-Python GGUF Q8_0 exporter, Ollama deployer
 ├── eval/                      # 18 held-out multi-turn scenarios, deterministic KPIs, FinOps engine, reporter
 └── api/                       # FastAPI demo & FinOps simulation service
+assets/                        # Animated architecture & data-flow GIF rendered in README.md
+scripts/                       # Reproducible GIF generator (scripts/generate_architecture_gif.py)
 data/                          # Curated JSONL splits & dataset_manifest.json (SHA-256)
 reports/                       # Committed real training_summary.json, benchmark_results.json & benchmark_report.md
 tests/                         # 30 hermetic unit & integration tests (>85% coverage)

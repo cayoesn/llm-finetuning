@@ -1,0 +1,17 @@
+.venv/
+.superpowers/
+artifacts/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+mlruns/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+logs/

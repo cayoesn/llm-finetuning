@@ -8,15 +8,16 @@ from pathlib import Path
 
 import httpx
 
+LLAMA_CPP_CONVERTER_TAG = "b4800"
 LLAMA_CPP_CONVERTER_URL = (
-    "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/convert_hf_to_gguf.py"
+    f"https://raw.githubusercontent.com/ggml-org/llama.cpp/{LLAMA_CPP_CONVERTER_TAG}/convert_hf_to_gguf.py"
 )
 
 
 def ensure_converter_script(cache_dir: Path) -> Path:
-    """Download and cache llama.cpp's pure-Python convert_hf_to_gguf.py if not already present."""
+    """Download and cache pinned standalone llama.cpp convert_hf_to_gguf.py if not already present."""
     cache_dir.mkdir(parents=True, exist_ok=True)
-    script_path = cache_dir / "convert_hf_to_gguf.py"
+    script_path = cache_dir / f"convert_hf_to_gguf_{LLAMA_CPP_CONVERTER_TAG}.py"
     if script_path.exists() and script_path.stat().st_size > 10_000:
         return script_path
 

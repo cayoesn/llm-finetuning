@@ -38,6 +38,16 @@ class HardwareProfile(BaseModel):
         return torch.bfloat16 if self.torch_dtype_name == "bfloat16" else torch.float32
 
 
+def _cpu_supports_native_bf16() -> bool:
+    """Return True iff host Linux CPU advertises native AVX-512 BF16 or AMX BF16 instructions."""
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8") as f:
+            info = f.read().lower()
+        return ("avx512_bf16" in info) or ("amx_bf16" in info)
+    except OSError:
+        return False
+
+
 def detect_hardware_profile(
     *,
     force_cpu: bool = False,
@@ -45,7 +55,7 @@ def detect_hardware_profile(
 ) -> HardwareProfile:
     """Auto-detect CUDA GPU (enabling 4-bit NF4 QLoRA) vs. local CPU execution."""
     cpu_count = os.cpu_count() or 4
-    tuned_threads = max(1, min(cpu_count, 10))
+    tuned_threads = max(1, min(cpu_count, 8))
 
     if not force_cpu and torch.cuda.is_available():
         return HardwareProfile(
@@ -57,10 +67,13 @@ def detect_hardware_profile(
             use_dora=use_dora,
         )
 
+    cpu_dtype: Literal["bfloat16", "float32"] = (
+        "bfloat16" if _cpu_supports_native_bf16() else "float32"
+    )
     return HardwareProfile(
         device="cpu",
         use_qlora_4bit=False,
-        torch_dtype_name="bfloat16",
+        torch_dtype_name=cpu_dtype,
         optimizer="adamw_torch",
         num_cpu_threads=tuned_threads,
         use_dora=use_dora,

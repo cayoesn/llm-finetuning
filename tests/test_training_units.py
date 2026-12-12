@@ -23,11 +23,17 @@ from app.training.rewards import (
 
 def test_hardware_profile_switches_between_cpu_and_cuda_qlora(monkeypatch) -> None:
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr("app.training.hardware._cpu_supports_native_bf16", lambda: False)
     cpu_profile = detect_hardware_profile()
     assert cpu_profile.device == "cpu"
     assert cpu_profile.use_qlora_4bit is False
+    assert cpu_profile.torch_dtype_name == "float32"
     assert cpu_profile.optimizer == "adamw_torch"
     assert build_bnb_config(cpu_profile) is None
+
+    monkeypatch.setattr("app.training.hardware._cpu_supports_native_bf16", lambda: True)
+    bf16_cpu = detect_hardware_profile()
+    assert bf16_cpu.torch_dtype_name == "bfloat16"
 
     monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
     cuda_profile = detect_hardware_profile()
